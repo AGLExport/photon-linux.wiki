@@ -9,39 +9,6 @@ Date:   Tue Jan 30 07:56:26 2024 +0000
     
     Signed-off-by: Liu Xinpeng <liuxinpeng@kernelsoft.com>
 
-commit 49bcdcbb41c3085f201c3ef1162d5973ea07c523
-Author: Linus Torvalds <torvalds@linux-foundation.org>
-Date:   Wed Jan 10 15:41:12 2024 +0800
-
-    bpf: add missing header file include
-    
-    [ Upstream commit f3dd0c53370e70c0f9b7e931bbec12916f3bb8cc ]
-    
-    Commit 74e19ef0ff80 ("uaccess: Add speculation barrier to
-    copy_from_user()") built fine on x86-64 and arm64, and that's the extent
-    of my local build testing.
-    
-    It turns out those got the <linux/nospec.h> include incidentally through
-    other header files (<linux/kvm_host.h> in particular), but that was not
-    true of other architectures, resulting in build errors
-    
-      kernel/bpf/core.c: In function ‘___bpf_prog_run’:
-      kernel/bpf/core.c:1913:3: error: implicit declaration of function ‘barrier_nospec’
-    
-    so just make sure to explicitly include the proper <linux/nospec.h>
-    header file to make everybody see it.
-    
-    Fixes: 74e19ef0ff80 ("uaccess: Add speculation barrier to copy_from_user()")
-    Reported-by: kernel test robot <lkp@intel.com>
-    Reported-by: Viresh Kumar <viresh.kumar@linaro.org>
-    Reported-by: Huacai Chen <chenhuacai@loongson.cn>
-    Tested-by: Geert Uytterhoeven <geert@linux-m68k.org>
-    Tested-by: Dave Hansen <dave.hansen@linux.intel.com>
-    Acked-by: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-    Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
-    Signed-off-by: Xinpeng Liu <liuxinpeng@kernelsoft.com>
-    Reviewed-by: Baoyou Xie <xiebaoyou@kernelsoft.com>
-
 commit 14dd55c83d61d367b2e63184f2eb6787b486c1af
 Author: Xu Yu <xuyu@linux.alibaba.com>
 Date:   Fri Jan 19 11:25:40 2024 +0800
